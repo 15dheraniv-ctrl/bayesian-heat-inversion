@@ -53,6 +53,11 @@ To test how the inversion behaves beyond ideal textbook conditions, `run_experim
 * **Noise Calibration Controls Uncertainty Realism:** Underestimating measurement noise ($\sigma = 0.01$ when $\sigma_{\text{true}} = 0.04$) makes the likelihood artificially sharp, trapping random-walk MCMC in an overconfident, overly narrow region that misses the truth. Properly calibrating or slightly overestimating $\sigma$ allows the chain to explore the true uncertainty ridge.
 * **Parameterization & Step Tuning Are Critical for MCMC:** Sampling in log-space ($\log Q, \log \kappa$) naturally enforces positivity and improves conditioning, while tuning proposal step scales to match the narrow parameter ridge prevents chain collapse and maintains healthy acceptance rates.
 
+![Grid mismatch, two-source recovery, and noise misspecification](experiments_summary.png)
+
+The summary figure illustrates all three regimes side by side: matching the $41 \times 41$ inversion grid keeps the $(Q, \kappa)$ posterior centered directly on the truth whereas the coarse $21 \times 21$ grid shifts upward along the trade-off ridge, the 2-source fit recovers both locations while the 1-source estimate compromises near the stronger source, and underestimating the noise collapses the posterior into an overconfident cluster compared with the broader $\sigma = 0.04$ and $\sigma = 0.12$ draws.
+
+
 ---
 
 ## Quickstart
